@@ -1,0 +1,4 @@
+# Extra files to ship in the source distribution (.tar.gz)
+include README.md LICENSE
+recursive-include drivers *.py
+recursive-include tests *.py *.feature *.md

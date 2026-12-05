@@ -1,7 +1,46 @@
+# Packaging configuration for the Movie Ticket Booking System (PEP 517 / PEP 621).
+# Build both distributions with:   python -m build
+# Output:  dist/movie_booking_system-1.0.0.tar.gz  (source distribution)
+#          dist/movie_booking_system-1.0.0-py3-none-any.whl  (wheel)
+
 [build-system]
-requires=["setuptools>=61"]
-build-backend="setuptools.build_meta"
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="movie-booking-system"
-version="1.0.0"
-description="Assignment starter repository"
+name = "movie-booking-system"
+version = "1.0.0"
+description = "Movie Ticket Booking System - CSCN73010 Assignment 4 (packaging and acceptance testing)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Liban Nur" }]
+keywords = ["movie", "tickets", "booking", "packaging", "acceptance-testing"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Education",
+]
+# The application only uses the Python standard library at runtime.
+dependencies = []
+
+[project.optional-dependencies]
+# Tools needed to run the unit and acceptance tests:  pip install ".[test]"
+test = ["pytest>=7", "pytest-bdd>=7"]
+
+[project.scripts]
+# Installs a "movie-booking" command that calls movie_booking.cli:main()
+movie-booking = "movie_booking.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Hanad11/Startercode_Assignment4"
+
+[tool.setuptools.packages.find]
+# src layout: only the code under src/ is packaged
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# src/ for the application code, "." so the tests can import the drivers package
+pythonpath = ["src", "."]
